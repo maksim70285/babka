@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Новости</title>
+</head>
+<body>
+  <h1>Новости</h1>
+  <div id="news"></div>
+
+  <script>
+    fetch("news.json")
+      .then(res => res.json())
+      .then(data => {
+        let container = document.getElementById("news");
+        data.reverse().forEach(n => {
+          let div = document.createElement("div");
+          div.innerHTML = `
+            <h2>${n.title}</h2>
+            <p>${n.content}</p>
+            ${n.image ? `<img src="${n.image}" width="200">` : ""}
+            <hr>
+          `;
+          container.appendChild(div);
+        });
+      });
+  </script>
+</body>
+</html>
